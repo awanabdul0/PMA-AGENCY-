@@ -64,3 +64,42 @@
         </select>
       </label>
     </div>
+
+    
+    <p id="results-count" class="results-count" aria-live="polite"></p>
+    <div id="product-grid" class="product-grid"></div>
+    <p id="empty-state" class="empty-state" hidden>Nessun prodotto trovato. Prova a cambiare i filtri.</p>
+  </main>
+
+  <footer class="site-footer">
+    <p>&copy; 2026 sito abbigliamento — Sito dimostrativo realizzato da <strong>PMA AGENCY</strong> (Classe 5ª Informatica).</p>
+  </footer>
+
+  <!-- Dettaglio prodotto -->
+  <dialog id="product-modal" class="modal" aria-labelledby="modal-title">
+    <button class="modal-close" data-close aria-label="Chiudi">&times;</button>
+    <div class="modal-body">
+      <div class="modal-gallery">
+        <div class="modal-stage"><img id="modal-img" alt=""></div>
+        <div id="modal-thumbs" class="thumbs"></div>
+      </div>
+      <div class="modal-info">
+        <div class="tags"><span id="modal-category" class="tag"></span><span id="modal-limited" class="tag tag-limited" hidden>Edizione limitata</span></div>
+        <h3 id="modal-title"></h3>
+        <p id="modal-desc"></p>
+        <p id="modal-notes" class="notes"></p>
+        <label class="field" id="modal-size-wrap">
+          <span>Taglia</span>
+          <select id="modal-size"></select>
+          <button type="button" class="btn-link" id="size-guide-open">Guida alle taglie</button>
+        </label>
+        <label class="field" id="modal-color-wrap">
+          <span>Colore</span>
+          <select id="modal-color"></select>
+        </label>
+        <p class="price" id="modal-price"></p>
+        <button id="modal-add" class="btn btn-primary">Aggiungi al carrello</button>
+        <p id="modal-unavailable" class="unavailable" hidden>Attualmente non disponibile</p>
+      </div>
+    </div>
+  </dialog>
