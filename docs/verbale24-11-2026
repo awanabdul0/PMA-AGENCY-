@@ -7,6 +7,9 @@ Aggiornato il file verbale17-11-2026
 * Aggiornamento documentazione: È stato modificato e aggiornato il file `README.md` del repository GitHub (insieme alla revisione del verbale precedente) per rispecchiare le decisioni prese.
 Inizio dello sviluppo del sito
 
-Presenti il 24-11-2026: Piergiorgio, Abdul, Muhamedù
+Presenti il 24-11-2026: Piergiorgio, Abdul, Muhamed
+
+Obbietivi per il prossimo brieffing;
+cominciare a fare html e js 
 Criticità Emerse
 Problema di merge su Git: Dopo che un membro del team ha fatto push, abbiamo avuto un problema di merge su Git e non riuscivamo più a fare pull, perché stavamo modificando e caricando contemporaneamente gli stessi file in due.

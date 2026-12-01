@@ -4,7 +4,7 @@
 Classe 5inc 
 Settore 2: Brand di Abbigliamento Sostenibile / Streetwear Etico
 
-# Sito abbigliamento
+# Fovlio
 è un brand di **abbigliamento sostenibile e streetwear etico** nato per unire l'estetica urban contemporanea al rispetto per l'ambiente. Ogni capo è realizzato in cotone organico certificato, tessuti riciclati e tinture a basso impatto ambientale, con collezioni a tiratura limitata pensate per durare nel tempo.
 
 Il sito offre un'esperienza d'acquisto rapida, intuitiva e mobile-first, valorizzando la trasparenza sui materiali e guidando l'utente nella scelta della taglia ideale.
@@ -34,4 +34,5 @@ Git & GitHub Controllo versione collaborativo, gestione Pull Request e documenta
 │   └── sito.js             # Logica applicativa (catalogo, filtri, carrello, checkout)
 ├── docs/
 │   └── verbali/            # Documentazione dei briefing del team (.md)
+├── .gitignore 
 └── README.md               # Documentazione principale del progetto
