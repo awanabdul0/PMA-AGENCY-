@@ -1,150 +1,153 @@
-const CART_KEY = "radice_cart_v1";
-const FREE_SHIPPING_THRESHOLD = 50;
-const SHIPPING_COST = 4.9;
-
-const createProduct = (id, name, price, description, variants, category = "Felpe") => ({
-  id, name, category, price, description,
-  variants: variants.map(([color, ...images]) => ({ color, images }))
-});
-
-const products = [
-  createProduct("felpa-con-zip", "Felpa con Cappuccio e Zip", 58, "Felpa con zip frontale, disponibile nei colori borgogna e rosso.", [
-    ["Borgogna", "felpa con capuccio borgogna avanti.webp", "felpa con capuccio borgogna.webp"],
-
-    ["Rossa", "felpa con capuccio rossa avanti.webp", "felpa con capuccio rossa dietro.webp"]]),
- 
-    createProduct("felpa-desert-dust", "Felpa con Cappuccio Desert Dust", 54, "Felpa con cappuccio color Desert Dust.",
-    [["Desert Dust", "felpa con capuccio desert dust front.webp", "felpa con capuccio desert dust back.webp", "felpa con capuccio desert dust.webp"]]),
- 
-    createProduct("felpa-rosa", "Felpa con Cappuccio Rosa", 52, "Felpa con cappuccio color rosa.",
-    [["Rosa", "felpa con capuccio rosa avanti.webp", "felpa con capuccio  rosa dietro.webp"]]),
-  
-    createProduct("felpa-oversize-bianca", "Felpa Oversize Bianca", 55, "Felpa oversize con cappuccio color bianco.",
-    [["Bianca", "felpa con capuccio bianca oversize.webp"]]),
-  createProduct("felpa-bianca-zip", "Felpa Bianca con Zip", 58, "Felpa bianca con cappuccio e zip frontale.",
-    [["Bianca", "felpa con capuccio bianco con zip 1.webp", "felpa con capuccio back bianco.webp"]]),
- 
-    createProduct("felpa-oversize-nera", "Felpa Oversize Nera", 59, "Felpa oversize nera con cappuccio.", [["Nera", "felpa uomo oversize nera.webp"]]),
- 
-    createProduct("felpa-oversize-rossa", "Felpa Oversize Rossa", 59, "Felpa oversize rossa con cappuccio.", [["Rossa", "felpa con capuccio rossa oversize.webp"]]),
-
-    createProduct("tshirt-nera", "T-shirt Nera Essential", 25, "T-shirt nera essenziale con un piccolo logo sul petto.", [["Nera", "tshirt nera front.webp"]], "T-shirt"),
-  
-  createProduct("tshirt-nera-grafica", "T-shirt Kakapo Stone", 29, "T-shirt color pietra con grafica Kakapo.",
-    [["Stone", "tshirt kakapo stone fronte.avif", "tshirt kakapo stone retro.avif", "tshirt kakapo stone dettaglio.avif"]], "T-shirt"),
- 
-    createProduct("tshirt-prugna", "T-shirt Prugna", 25, "T-shirt a manica corta color prugna.", [["Prugna", "tshirt prugna fornt.webp", "tshirt prugna.webp"]], "T-shirt"),
-  createProduct("tshirt-popart", "T-shirt Popart Off-White", 29, "T-shirt off-white con grafica Popart.",
-    [["Off-white", "Defeua-COLOURS-tshirt-popart-front-offwhite_ec187d2d-f477-4800-a963-5d23da017c19.webp", "Defeua-COLOURS-tshirt-popart-front-back_e0660877-f88b-45ae-8806-83d08817e2a1.webp"]], "T-shirt"),
- 
-    createProduct("top-corto-nero", "Top Corto Nero", 22, "Top corto nero con viste fronte, retro e dettaglio.",
-    [["Nera", "top corto nera.webp", "top corto nera back.webp", "top corto nera d.webp"]], "Top")
+// Qui raccolgo i prodotti, i prezzi, i colori e le foto che mostro nel sito.
+const prodotti = [
+  {
+    id: "felpa-zip",
+    nome: "Felpa con Cappuccio e Zip",
+    prezzo: 58,
+    descrizione: "Felpa con zip frontale, disponibile nei colori borgogna e rosso.",
+    categoria: "Felpe",
+    varianti: [
+      { colore: "Borgogna", immagini: ["felpa con capuccio borgogna avanti.webp", "felpa con capuccio borgogna.webp"] },
+      { colore: "Rossa", immagini: ["felpa con capuccio rossa avanti.webp", "felpa con capuccio rossa dietro.webp"] }
+    ]
+  },
+  {
+    id: "felpa-desert",
+    nome: "Felpa con Cappuccio Desert Dust",
+    prezzo: 54,
+    descrizione: "Felpa con cappuccio color Desert Dust.",
+    categoria: "Felpe",
+    varianti: [{ colore: "Desert Dust", immagini: ["felpa con capuccio desert dust front.webp", "felpa con capuccio desert dust back.webp", "felpa con capuccio desert dust.webp"] }]
+  },
+  {
+    id: "felpa-rosa",
+    nome: "Felpa con Cappuccio Rosa",
+    prezzo: 52,
+    descrizione: "Felpa con cappuccio color rosa.",
+    categoria: "Felpe",
+    varianti: [{ colore: "Rosa", immagini: ["felpa con capuccio rosa avanti.webp", "felpa con capuccio  rosa dietro.webp"] }]
+  },
+  {
+    id: "felpa-bianca-oversize",
+    nome: "Felpa Oversize Bianca",
+    prezzo: 55,
+    descrizione: "Felpa oversize con cappuccio color bianco.",
+    categoria: "Felpe",
+    varianti: [{ colore: "Bianca", immagini: ["felpa con capuccio bianca oversize.webp"] }]
+  },
+  {
+    id: "felpa-bianca-zip",
+    nome: "Felpa Bianca con Zip",
+    prezzo: 58,
+    descrizione: "Felpa bianca con cappuccio e zip frontale.",
+    categoria: "Felpe",
+    varianti: [{ colore: "Bianca", immagini: ["felpa con capuccio bianco con zip 1.webp", "felpa con capuccio back bianco.webp"] }]
+  },
+  {
+    id: "felpa-nera-oversize",
+    nome: "Felpa Oversize Nera",
+    prezzo: 59,
+    descrizione: "Felpa oversize nera con cappuccio.",
+    categoria: "Felpe",
+    varianti: [{ colore: "Nera", immagini: ["felpa uomo oversize nera.webp"] }]
+  },
+  {
+    id: "felpa-rossa-oversize",
+    nome: "Felpa Oversize Rossa",
+    prezzo: 59,
+    descrizione: "Felpa oversize rossa con cappuccio.",
+    categoria: "Felpe",
+    varianti: [{ colore: "Rossa", immagini: ["felpa con capuccio rossa oversize.webp"] }]
+  },
+  {
+    id: "maglietta-nera",
+    nome: "T-shirt Nera Essential",
+    prezzo: 25,
+    descrizione: "T-shirt nera essenziale con un piccolo logo sul petto.",
+    categoria: "T-shirt",
+    varianti: [{ colore: "Nera", immagini: ["tshirt nera front.webp"] }]
+  },
+  {
+    id: "maglietta-kakapo",
+    nome: "T-shirt Kakapo Stone",
+    prezzo: 29,
+    descrizione: "T-shirt color pietra con grafica Kakapo.",
+    categoria: "T-shirt",
+    varianti: [{ colore: "Stone", immagini: ["tshirt kakapo stone fronte.avif", "tshirt kakapo stone retro.avif", "tshirt kakapo stone dettaglio.avif"] }]
+  },
+  {
+    id: "maglietta-prugna",
+    nome: "T-shirt Prugna",
+    prezzo: 25,
+    descrizione: "T-shirt a manica corta color prugna.",
+    categoria: "T-shirt",
+    varianti: [{ colore: "Prugna", immagini: ["tshirt prugna fornt.webp", "tshirt prugna.webp"] }]
+  },
+  {
+    id: "maglietta-popart",
+    nome: "T-shirt Popart Off-White",
+    prezzo: 29,
+    descrizione: "T-shirt off-white con grafica Popart.",
+    categoria: "T-shirt",
+    varianti: [{ colore: "Off-white", immagini: ["Defeua-COLOURS-tshirt-popart-front-offwhite_ec187d2d-f477-4800-a963-5d23da017c19.webp", "Defeua-COLOURS-tshirt-popart-front-back_e0660877-f88b-45ae-8806-83d08817e2a1.webp"] }]
+  },
+  {
+    id: "top-nero",
+    nome: "Top Corto Nero",
+    prezzo: 22,
+    descrizione: "Top corto nero con viste fronte, retro e dettaglio.",
+    categoria: "Top",
+    varianti: [{ colore: "Nera", immagini: ["top corto nera.webp", "top corto nera back.webp", "top corto nera d.webp"] }]
+  }
 ];
 
-const findProduct = (id) => products.find((product) => product.id === id);
+// Qui preparo i valori e i piccoli strumenti che uso nel resto del sito.
+const chiaveCarrello = "radice_cart_v1";
+const spedizioneGratuitaDa = 50;
+const costoSpedizione = 4.9;
+const elemento = (id) => document.getElementById(id);
+const griglia = elemento("griglia-prodotti");
+const filtroCategoria = elemento("filtro-categoria");
+const ricercaProdotto = elemento("ricerca-prodotto");
+const finestraProdotto = elemento("prodotto");
+const finestraCarrello = elemento("finestra-carrello");
+const euro = (importo) => importo.toLocaleString("it-IT", { style: "currency", currency: "EUR" });
+const trovaProdotto = (id) => prodotti.find((prodotto) => prodotto.id === id);
+const urlImmagine = (nome) => `immagini per progetto gpoi/${encodeURIComponent(nome)}`;
+const normalizza = (testo) => testo.toLocaleLowerCase("it-IT").normalize("NFD")
+  .replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]/g, "");
+let prodottoSelezionato;
+let varianteSelezionata = 0;
+let carrello = [];
+let timerNotifica;
 
-const state = {
-  currentProduct: null,
-  currentVariant: 0,
-  cart: loadCart()
-};
+// Qui riprendo il carrello salvato e tengo solo gli articoli con dati validi.
+try {
+  const salvato = JSON.parse(localStorage.getItem(chiaveCarrello) || "[]");
+  if (Array.isArray(salvato)) {
+    carrello = salvato.reduce((articoli, articolo) => {
+      const prodotto = articolo && trovaProdotto(articolo.prodotto || articolo.productId);
+      const colore = articolo.colore || articolo.color;
+      const taglia = articolo.taglia || articolo.size;
+      const quantita = articolo.quantita || articolo.qty;
+      const coloreValido = prodotto && prodotto.varianti.some((variante) => variante.colore === colore);
 
-const $ = (selector) => document.querySelector(selector);
-const grid = $("#product-grid");
-const modal = $("#product-modal");
-const cartModal = $("#cart-modal");
-const formatCurrency = (amount) => amount.toLocaleString("it-IT", { style: "currency", currency: "EUR" });
-
-function escapeHTML(value) {
-  return String(value).replace(/[&<>"']/g, (character) => ({
-    "&": "&amp;",
-    "<": "&lt;",
-    ">": "&gt;",
-    '"': "&quot;",
-    "'": "&#39;"
-  }[character]));
-}
-
-function imageUrl(filename) {
-  return `immagini per progetto gpoi/${encodeURIComponent(filename)}`;
-}
-
-function loadCart() {
-  try {
-    const stored = JSON.parse(localStorage.getItem(CART_KEY) || "[]");
-    return Array.isArray(stored)
-      ? stored.filter((item) => item && findProduct(item.productId) && Number.isInteger(item.qty) && item.qty > 0)
-      : [];
-  } catch {
-    return [];
+      if (coloreValido && ["S", "M", "L", "XL"].includes(taglia) && Number.isInteger(quantita) && quantita > 0) {
+        articoli.push({ prodotto: prodotto.id, colore, taglia, quantita });
+      }
+      return articoli;
+    }, []);
   }
+} catch {
+  carrello = [];
 }
 
-function saveCart() {
+// Qui salvo il carrello nel browser e dico se il salvataggio è riuscito.
+function salvaCarrello() {
   try {
-    localStorage.setItem(CART_KEY, JSON.stringify(state.cart));
+    localStorage.setItem(chiaveCarrello, JSON.stringify(carrello));
     return true;
   } catch {
     return false;
   }
-}
-
-function showToast(message) {
-  const toast = $("#toast");
-  toast.textContent = message;
-  toast.classList.add("is-visible");
-  window.clearTimeout(showToast.timer);
-  showToast.timer = window.setTimeout(() => toast.classList.remove("is-visible"), 2600);
-}
-function cartTotals() {
-  const subtotal = state.cart.reduce((total, item) => {
-    const product = findProduct(item.productId);
-    return total + (product ? product.price * item.qty : 0);
-  }, 0);
-  const shipping = subtotal === 0 || subtotal >= FREE_SHIPPING_THRESHOLD ? 0 : SHIPPING_COST;
-  return { subtotal, shipping, total: subtotal + shipping };
-}
-
-function renderCart() {
-  const cartItems = $("#cart-items");
-  const { subtotal, shipping, total } = cartTotals();
-  $("#cart-badge").textContent = String(state.cart.reduce((count, item) => count + item.qty, 0));
-
-  if (!state.cart.length) {
-    cartItems.innerHTML = "";
-    $("#cart-empty").hidden = false;
-  } else {
-    $("#cart-empty").hidden = true;
-    cartItems.innerHTML = state.cart.map((item, index) => {
-      const product = findProduct(item.productId);
-      if (!product) return "";
-      const variant = product.variants.find((entry) => entry.color === item.color);
-      const color = variant ? variant.color : item.color;
-      return `
-        <article class="cart-item">
-          <div class="cart-item-info">
-            <h3>${escapeHTML(product.name)}</h3>
-            <p>${escapeHTML(color || "Colore")} · Taglia ${escapeHTML(item.size || "M")}</p>
-            <p>${formatCurrency(product.price)} cad.</p>
-          </div>
-          <div class="cart-item-controls" aria-label="Quantità">
-            <button type="button" data-cart-action="decrease" data-cart-index="${index}" aria-label="Riduci quantità di ${escapeHTML(product.name)}">−</button>
-            <span>${item.qty}</span>
-            <button type="button" data-cart-action="increase" data-cart-index="${index}" aria-label="Aumenta quantità di ${escapeHTML(product.name)}">+</button>
-          </div>
-          <strong class="cart-item-total">${formatCurrency(product.price * item.qty)}</strong>
-          <button type="button" class="cart-item-remove" data-cart-action="remove" data-cart-index="${index}" aria-label="Rimuovi ${escapeHTML(product.name)}">Rimuovi</button>
-        </article>`;
-    }).join("");
-  }
-
-  $("#cart-subtotal").textContent = formatCurrency(subtotal);
-  $("#cart-shipping").textContent = shipping ? formatCurrency(shipping) : (subtotal ? "Gratuita" : formatCurrency(0));
-  $("#cart-total").textContent = formatCurrency(total);
-  $("#confirm-order").disabled = state.cart.length === 0;
-  $("#cart-shipping-note").textContent = subtotal >= FREE_SHIPPING_THRESHOLD
-    ? "Hai diritto alla spedizione gratuita."
-    : subtotal > 0
-      ? `Aggiungi ${formatCurrency(FREE_SHIPPING_THRESHOLD - subtotal)} per la spedizione gratuita.`
-      : `Spedizione gratuita per ordini da ${formatCurrency(FREE_SHIPPING_THRESHOLD)}.`;
 }
