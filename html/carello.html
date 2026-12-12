@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Carello</title>
+</head>
+<body>
+     <!-- qua preparo la finestra con articoli, quantità e totale del carrello. -->
+  <dialog id="finestra-carrello" class="finestra finestra-carrello" aria-labelledby="titolo-carrello">
+    <a href="sito.html" class="chiudi-finestra" data-chiudi-carrello aria-label="Torna al catalogo">&times;</a>
+    <div class="intestazione-finestra">
+      <p class="introduzione">FOVLIO · IL TUO ORDINE</p>
+      <h3 id="titolo-carrello">Il tuo carrello</h3>
+    </div>
+    <div id="articoli-carrello" class="articoli-carrello"></div>
+    <p id="carrello-vuoto" class="stato-vuoto" hidden>Il carrello è vuoto. Scegli un capo dalla collezione.</p>
+    <div class="riepilogo-carrello">
+      <div class="riga-riepilogo"><span>Subtotale</span><strong id="subtotale-carrello"></strong></div>
+      <div class="riga-riepilogo"><span>Spedizione</span><strong id="spedizione-carrello"></strong></div>
+      <p id="nota-spedizione" class="nota-spedizione"></p>
+      <div class="riga-riepilogo totale-riepilogo"><span>Totale</span><strong id="totale-carrello"></strong></div>
+      <button id="conferma-ordine" class="pulsante pulsante-principale pulsante-ordine" type="button" disabled>Conferma ordine</button>
+    </div>
+  </dialog>
+  <p id="notifica" class="notifica" role="status" aria-live="polite"></p>
+  <script src="../js/app.js" defer></script>
+
+    
+</body>
+</html>

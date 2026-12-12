@@ -114,8 +114,7 @@ const finestraCarrello = elemento("finestra-carrello");
 const euro = (importo) => importo.toLocaleString("it-IT", { style: "currency", currency: "EUR" });
 const trovaProdotto = (id) => prodotti.find((prodotto) => prodotto.id === id);
 const urlImmagine = (nome) => `immagini per progetto gpoi/${encodeURIComponent(nome)}`;
-const normalizza = (testo) => testo.toLocaleLowerCase("it-IT").normalize("NFD")
-  .replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]/g, "");
+const normalizza = (testo) => testo.toLowerCase().trim();
 let prodottoSelezionato;
 let varianteSelezionata = 0;
 let carrello = [];
