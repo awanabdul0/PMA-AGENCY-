@@ -3,103 +3,91 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>PMA Agency</title>
-  <meta name="description" content="Streetwear etico in cotone organico. Capi senza tempo, edizioni limitate, produzione trasparente.">
-  <link rel="stylesheet" href="css/style.css">
+  <title>Fovlio — Streetwear etico</title>
+  <meta name="description" content="Fovlio: streetwear etico in cotone organico, capi senza tempo e collezioni trasparenti.">
+  <link rel="stylesheet" href="../css/sito.css">
 </head>
-<body class="loading">
-  <div id="page-loader" class="page-loader" role="status" aria-label="Caricamento">
-    <div class="loader">
-      <div class="loader-ring"></div>
-      <p class="loader-name">sito abbigliamento</p>
-      <p class="loader-msg">Caricamento…</p>
-    </div>
-  </div>
+<body>
+  <!-- qua mostro il nome del sito e
+    il pulsante per aprire il carrello. -->
+  <header class="intestazione">
+     <div class="comandi-intestazione">
+      <button id="carrello" class="pulsante-carrello" aria-label="Apri il carrello">🛒 <span id="conteggio-carrello" class="conteggio">0</span></button>
+     </div>
+    <a href="#" class="marchio" aria-label="Fovlio, pagina iniziale">Fovlio.</a>
 
-  <header class="site-header">
-    <a href="#" class="logo" aria-label="sito abbigliamento, home">sito abbigliamento<span>.</span></a>
-    <nav class="header-actions">
-      <button id="cart-toggle" class="cart-btn" aria-label="Apri il carrello">
-        Carrello <span id="cart-badge" class="badge">0</span>
-      </button>
-    </nav>
   </header>
 
-  <section class="hero reveal">
-    <div class="hero-text">
-      <p class="eyebrow">Ethical Streetwear · Cotone organico GOTS</p>
+  <!-- qua presento il sito con il titolo, il testo e la foto dei telefoni. -->
+  <section class="presentazione">
+    <div class="testo-presentazione">
       <h1>Vesti forte.<br>Pesa leggero sul pianeta.</h1>
-      <p>Capi pensati per durare, prodotti con filiera trasparente e salari equi. Spedizione gratuita oltre 50&nbsp;&euro;.</p>
-      <a href="#catalogo" class="btn btn-primary">Scopri la collezione</a>
+      <p>Capi pensati per durare, prodotti con filiera trasparente e salari equi. Spedizione gratuita da 50 euro.</p>
     </div>
+
+    <img class="immagine-presentazione" src="immagini per progetto gpoi/Gemini_Generated_Image_5a4x4m5a4x4m5a4x_sfondo_bianco.png" alt="Anteprima della collezione visualizzata su due smartphone" width="800" height="800">
+
   </section>
 
-  <section class="values container reveal">
-    <div><strong>100% organico</strong><span>Cotone certificato GOTS</span></div>
-    <div><strong>Filiera etica</strong><span>Produzione in Portogallo</span></div>
-    <div><strong>Edizioni limitate</strong><span>Mai ristampate</span></div>
-    <div><strong>Resi 30 giorni</strong><span>Semplici e gratuiti</span></div>
-  </section>
-
-  <main id="catalogo" class="container">
-    <h2 class="reveal">La collezione</h2>
-
-    <div class="toolbar">
-      <label class="field">
-        <span>Cerca</span>
-        <input type="search" id="search" placeholder="Es. oversize, nero, limited…" autocomplete="off">
-      </label>
-      <label class="field">
+  <!-- qua mostro la collezione e preparo i filtri per trovare i prodotti. -->
+  <main id="catalogo-prodotti" class="contenitore-pagina">
+    <h2>La collezione</h2>
+    <div class="filtri-prodotti">
+      <label class="selettore-categoria">
         <span>Categoria</span>
-        <select id="category-filter">
-          <option value="all">Tutte</option>
-        </select>
+        <select id="filtro-categoria"></select>
       </label>
-      <label class="field">
-        <span>Ordina per prezzo</span>
-        <select id="sort">
-          <option value="none">Predefinito</option>
-          <option value="asc">Crescente</option>
-          <option value="desc">Decrescente</option>
-        </select>
+      <label class="barra-ricerca">
+        <span class="testo-nascosto">Cerca prodotti</span>
+        <input id="ricerca-prodotto" type="search" placeholder="Cerca una T-shirt, una felpa...">
       </label>
+      <p id="numero-risultati" class="numero-risultati" aria-live="polite"></p>
+     <span>Ordina per</span>
+    <select id="ordina-prezzo">
+    <option value="default">Consigliati</option>
+    <option value="crescente">Prezzo: dal più basso</option>
+    <option value="decrescente">Prezzo: dal più alto</option>
+  </select>
+</label>
+      <p id="numero-risultati" class="numero-risultati" aria-live="polite"></p>
     </div>
-
-    
-    <p id="results-count" class="results-count" aria-live="polite"></p>
-    <div id="product-grid" class="product-grid"></div>
-    <p id="empty-state" class="empty-state" hidden>Nessun prodotto trovato. Prova a cambiare i filtri.</p>
+    <p id="nessun-risultato" class="nessun-risultato" hidden>Nessun prodotto trovato. Prova un'altra ricerca.</p>
+    <div id="griglia-prodotti" class="griglia-prodotti"></div>
   </main>
 
-  <footer class="site-footer">
-    <p>&copy; 2026 sito abbigliamento  Sito dimostrativo realizzato da <strong>PMA AGENCY</strong> (Classe 5INC).</p>
+  <!-- qua mostro il testo finale con l'anno e il nome di chi ha realizzato il sito. -->
+  <footer class="footer-pagina">
+    <p>2026 Fovlio — Sito realizzato da <strong>PMA AGENCY</strong></p>
   </footer>
 
-  <!-- Dettaglio prodotto -->
-  <dialog id="product-modal" class="modal" aria-labelledby="modal-title">
-    <button class="modal-close" data-close aria-label="Chiudi">&times;</button>
-    <div class="modal-body">
-      <div class="modal-gallery">
-        <div class="modal-stage"><img id="modal-img" alt=""></div>
-        <div id="modal-thumbs" class="thumbs"></div>
+  <!-- qua preparo la finestra dove mostro foto, taglie e dettagli del prodotto scelto. -->
+  <dialog id="prodotto" class="finestra" aria-labelledby="titolo-prodotto">
+    <button class="chiudi-finestra" type="button" data-chiudi-prodotto aria-label="Torna ai prodotti" title="Torna ai prodotti">&times;</button>
+<div class="contenuto-finestra">      <div class="modal-gallery">
+         <div class="galleria-prodotto">
+        <div class="immagine-principale">
+          <button id="foto-prodotto-successiva" class="pulsante-foto" type="button" aria-label="Mostra la foto successiva">
+            <img id="immagine-prodotto" alt="">
+          </button>
+        </div>
+        <div id="miniature-prodotto" class="miniature"></div>
       </div>
-      <div class="modal-info">
-        <div class="tags"><span id="modal-category" class="tag"></span><span id="modal-limited" class="tag tag-limited" hidden>Edizione limitata</span></div>
-        <h3 id="modal-title"></h3>
-        <p id="modal-desc"></p>
-        <p id="modal-notes" class="notes"></p>
-        <label class="field" id="modal-size-wrap">
-          <span>Taglia</span>
-          <select id="modal-size"></select>
-          <button type="button" class="btn-link" id="size-guide-open">Guida alle taglie</button>
-        </label>
-        <label class="field" id="modal-color-wrap">
-          <span>Colore</span>
-          <select id="modal-color"></select>
-        </label>
-        <p class="price" id="modal-price"></p>
-        <button id="modal-add" class="btn btn-primary">Aggiungi al carrello</button>
-        <p id="modal-unavailable" class="unavailable" hidden>Attualmente non disponibile</p>
+      <div class="informazioni-prodotto">
+        <span id="categoria-prodotto" class="etichetta"></span>
+        <h3 id="titolo-prodotto"></h3>
+        <p id="descrizione-prodotto"></p>
+        <label class="campo"><span>Taglia</span><select id="taglia-prodotto"></select></label>
+        <label class="campo" id="contenitore-colore"><span>Colore</span><select id="colore-prodotto"></select></label>
+        <p class="prezzo" id="prezzo-modale"></p>
+        <button id="aggiungi-carrello" class="pulsante pulsante-principale">Aggiungi al carrello</button>
       </div>
     </div>
   </dialog>
+
+ 
+
+  <!-- qua mostro i messaggi e avvio il codice che aggiorna i prodotti e il carrello. -->
+  <p id="notifica" class="notifica" role="status" aria-live="polite"></p>
+  <script src="../js/app.js" defer></script>
+</body>
+</html>
