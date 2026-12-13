@@ -1,0 +1,18 @@
+Presenti il 13-12-2026: Abdul,Piergiorgio,Muhamed
+
+Piergiorgio ha finito con css e js 
+Muhamed ha finito con html e  js
+Abdul ha finito con html e css
+
+Gli obiettivi prefissati per oggi sono stati raggiunti:
+- abbiamo finito con html js e css.
+funzionalità javaScript: è stato implementato il catalogo prodotti con il sistema di filtri per categoria, ricerca e ordinamento per prezzo;
+Stile (css): sono stati completati gli stili per le schede prodotto, le finestre modali (dialog) per i dettagli articolo e il carrello, il riepilogo ordine e l'adattamento responsive per dispositivi mobili.
+Decisioni prese durante il briefing:
+
+separazione del carrello:abbiamo deciso di separare la sezione del carrello in file dedicati sia per html che per il javaScript
+- durante il briefing Abbiamo deciso di creare il nostro logo con canva.
+Obiettivi futuri:
+realizzare il logo su Canva per poi inserirlo nell'intestazione del sito.
+poi fare dei test se funziona tutto o no
+

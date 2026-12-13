@@ -528,6 +528,13 @@ footer p {
   color: #ffffff;
   display: none;
 }
+@media (max-width: 600px) {
+  header { padding: 12px 16px; }
+  .presentazione { grid-template-columns: 1fr; padding: 24px 16px; }
+  h1 { font-size: 2.4rem; }
+  .articolo-carrello { grid-template-columns: 1fr auto; }
+  .rimuovi-articolo { grid-column: 1 / -1; }
+}
 
 #notifica.visibile {
   display: block;

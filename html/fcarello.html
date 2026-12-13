@@ -1,14 +1,15 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="it">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="../css/fovlio.css">
     <title>Carello</title>
 </head>
 <body>
-     <!-- qua preparo la finestra con articoli, quantità e totale del carrello. -->
+  <!-- qua preparo la finestra con articoli, quantità e totale del carrello. -->
   <dialog id="finestra-carrello" class="finestra finestra-carrello" aria-labelledby="titolo-carrello">
-    <a href="sito.html" class="chiudi-finestra" data-chiudi-carrello aria-label="Torna al catalogo">&times;</a>
+    <a href="fovlio.html" class="chiudi-finestra" data-chiudi-carrello aria-label="Torna al catalogo">&times;</a>
     <div class="intestazione-finestra">
       <p class="introduzione">FOVLIO · IL TUO ORDINE</p>
       <h3 id="titolo-carrello">Il tuo carrello</h3>
@@ -20,12 +21,22 @@
       <div class="riga-riepilogo"><span>Spedizione</span><strong id="spedizione-carrello"></strong></div>
       <p id="nota-spedizione" class="nota-spedizione"></p>
       <div class="riga-riepilogo totale-riepilogo"><span>Totale</span><strong id="totale-carrello"></strong></div>
-      <button id="conferma-ordine" class="pulsante pulsante-principale pulsante-ordine" type="button" disabled>Conferma ordine</button>
-    </div>
+<form id="form-checkout">
+  <label class="campo"><span>Email</span><input type="email" name="email" required></label>
+  <label class="campo"><span>Indirizzo</span><input type="text" name="indirizzo" pattern=".*\S.*" required></label>
+  <label class="campo"><span>CAP</span><input type="text" name="cap" inputmode="numeric" pattern="[0-9]{5}" maxlength="5" title="Scrivi 5 cifre" required></label>
+  <label class="campo"><span>Pagamento</span>
+    <select name="pagamento" required>
+      <option value="">Scegli...</option>
+      <option>Carta</option>
+      <option>PayPal</option>
+      <option>Contrassegno</option>
+    </select>
+  </label>
+  <button id="conferma-ordine" class="pulsante pulsante-principale pulsante-ordine" type="submit" disabled>Conferma ordine</button>
+</form>    </div>
   </dialog>
   <p id="notifica" class="notifica" role="status" aria-live="polite"></p>
-  <script src="../js/app.js" defer></script>
-
-    
+  <script src="../js/fcarello.js" defer></script>
 </body>
 </html>
