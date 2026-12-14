@@ -44,37 +44,21 @@ header {
 #carrello {
   display: inline-flex;
   align-items: center;
-  justify-content: center;
-  gap: 10px;
-  min-height: 46px;
-  padding: 8px 18px;
+  gap: 8px;
+  padding: 6px 10px;
   border: 0;
-  border-radius: 999px;
-  background: #ffffff;
-  color: #09070d;
+  background: transparent;
+  color: #ffffff;
   cursor: pointer;
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
 #carrello:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 6px 18px rgba(255, 255, 255, 0.18);
+  opacity: 0.75;
 }
 
 #carrello:focus-visible {
-  outline: 3px solid #1ec896;
+  outline: 2px solid #ffffff;
   outline-offset: 3px;
-}
-
-.icona-carrello {
-  width: 22px;
-  height: 22px;
-  flex-shrink: 0;
-  fill: none;
-  stroke: #09070d;
-  stroke-width: 2;
-  stroke-linecap: round;
-  stroke-linejoin: round;
 }
 
 .testo-carrello {
@@ -86,14 +70,14 @@ header {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 24px;
-  height: 24px;
-  flex-shrink: 0;
-  padding: 0;
-  border-radius: 50%;
-  background: #1ec896;
-  color: #09070d;
-  font-size: 0.8rem;
+  min-width: 22px;
+  height: 22px;
+  padding: 0 6px;
+  border: 1px solid #ffffff;
+  border-radius: 999px;
+  background: #000000;
+  color: #ffffff;
+  font-size: 0.78rem;
   font-weight: 700;
 }
 
@@ -442,6 +426,7 @@ dialog::backdrop {
 
 /* Carrello (#finestra-carrello) */
 #finestra-carrello {
+  position: relative;
   max-width: 680px;
   padding: 24px;
   box-sizing: border-box;

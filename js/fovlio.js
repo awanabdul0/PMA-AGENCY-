@@ -314,6 +314,8 @@ function apriProdotto(id) {
   const disponibile = prodottoSelezionato.disponibile && prodottoSelezionato.quantita > 0;
   pulsante.disabled = !disponibile;
   pulsante.textContent = disponibile ? "Aggiungi al carrello" : "Esaurito";
+  elemento("taglia-prodotto").innerHTML = ["S", "M", "L", "XL"]
+    .map((taglia) => `<option value="${taglia}">${taglia}</option>`).join("");
   finestraProdotto.showModal();
   document.body.classList.add("finestra-aperta");
 }
