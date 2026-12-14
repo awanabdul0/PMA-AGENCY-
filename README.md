@@ -27,11 +27,13 @@ Git & GitHub Controllo versione collaborativo, gestione Pull Request e documenta
 ##  Struttura del Repository
 ```text
 ├── html/
-│   └── sito.html           # Pagina principale dell'e-commerce
+│   └── fovlio.html         # Pagina principale dell'e-commerce
+|   └──fcarello.html
 ├── css/
-│   └── sito.css            # Foglio di stile (layout, componenti, responsive)
+│   └── fovlio.css # Foglio di stile  
 ├── js/
-│   └── sito.js             # Logica applicativa (catalogo, filtri, carrello, checkout)
+│   └── fovlio.js   # Logica applicativa (catalogo, filtri, checkout)
+|   └── fcarello.js
 ├── docs/
 │   └── verbali/            # Documentazione dei briefing del team (.md)
 ├── .gitignore 
