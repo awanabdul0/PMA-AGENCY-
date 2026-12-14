@@ -21,39 +21,79 @@ header {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  min-height: 74px;
-  padding: 12px 40px;
-  background: #09070d;
+  min-height: 84px;
+  padding: 0 40px;
+  background: #000000;
   color: #ffffff;
 }
 
 .marchio {
-  color: #ffffff;
-  font-size: 1.15rem;
-  font-weight: 800;
-  letter-spacing: 0.04em;
-  text-decoration: none;
-  text-transform: uppercase;
+  display: inline-flex;
+  align-items: center;
+}
+
+.marchio img {
+  display: block;
+  width: auto;
+  margin: -16px 0;
+  height: 150px;
+  object-fit: contain;
+  mix-blend-mode: lighten;
 }
 
 #carrello {
-  padding: 8px 14px;
-  border: 1px solid #ece5f2;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 46px;
+  padding: 8px 18px;
+  border: 0;
   border-radius: 999px;
-  background: transparent;
+  background: #ffffff;
+  color: #09070d;
   cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+#carrello:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 18px rgba(255, 255, 255, 0.18);
+}
+
+#carrello:focus-visible {
+  outline: 3px solid #1ec896;
+  outline-offset: 3px;
+}
+
+.icona-carrello {
+  width: 22px;
+  height: 22px;
+  flex-shrink: 0;
+  fill: none;
+  stroke: #09070d;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.testo-carrello {
+  font-size: 0.95rem;
+  font-weight: 700;
 }
 
 #conteggio-carrello {
-  display: inline-grid;
-  place-items: center;
-  min-width: 22px;
-  height: 22px;
-  margin-left: 5px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  flex-shrink: 0;
+  padding: 0;
   border-radius: 50%;
-  background: #211b29;
-  color: #ffffff;
-  font-size: 0.75rem;
+  background: #1ec896;
+  color: #09070d;
+  font-size: 0.8rem;
   font-weight: 700;
 }
 
@@ -63,7 +103,7 @@ header {
   grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
   align-items: center;
   gap: 32px;
-  padding: 40px;
+ padding: 24px 40px 12px;
 }
 
 h1 {
@@ -82,7 +122,7 @@ h1 {
 
 .immagine-presentazione {
   width: 100%;
-  max-height: 500px;
+ max-height: 380px;
   object-fit: contain;
   border-radius: 14px;
 }
@@ -91,7 +131,7 @@ h1 {
 #catalogo-prodotti {
   max-width: 1180px;
   margin: 0 auto;
-  padding: 40px 20px 72px;
+  padding: 16px 20px 72px;
 }
 
 h2 {
@@ -528,14 +568,21 @@ footer p {
   color: #ffffff;
   display: none;
 }
+
+#notifica.visibile {
+  display: block;
+}
+
 @media (max-width: 600px) {
-  header { padding: 12px 16px; }
+  header { min-height: 72px; padding: 10px 16px; }
+  .marchio img { height: 85px; margin: -16px 0; }
+  
+  #carrello { min-height: 40px; padding: 6px 14px; gap: 8px; }
+  .icona-carrello { width: 18px; height: 18px; }
+  .testo-carrello { font-size: 0.88rem; }
+  #conteggio-carrello { width: 22px; height: 22px; font-size: 0.75rem; }
   .presentazione { grid-template-columns: 1fr; padding: 24px 16px; }
   h1 { font-size: 2.4rem; }
   .articolo-carrello { grid-template-columns: 1fr auto; }
   .rimuovi-articolo { grid-column: 1 / -1; }
-}
-
-#notifica.visibile {
-  display: block;
 }
