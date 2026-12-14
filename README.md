@@ -33,7 +33,7 @@ Git & GitHub Controllo versione collaborativo, gestione Pull Request e documenta
 │   └── fovlio.css # Foglio di stile  
 ├── js/
 │   └── fovlio.js   # Logica applicativa (catalogo, filtri, checkout)
-|   └── fcarello.css
+|   └── fcarello.js
 ├── docs/
 │   └── verbali/            # Documentazione dei briefing del team (.md)
 ├── .gitignore 
