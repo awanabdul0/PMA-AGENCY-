@@ -127,6 +127,7 @@ const prodotti = [
 
 // Qui preparo i valori e i piccoli strumenti che uso nel resto del sito.
 const chiaveCarrello = "radice_cart_v1";
+const chiaveInventario = "radice_inventory_v1";
 const elemento = (id) => document.getElementById(id);
 const ordinaPrezzo = elemento("ordina-prezzo");
 const griglia = elemento("griglia-prodotti");
@@ -141,6 +142,25 @@ let prodottoSelezionato;
 let varianteSelezionata = 0;
 let carrello = [];
 let timerNotifica;
+
+// Qui applico lo stock aggiornato dopo la conferma degli ordini.
+function applicaInventarioSalvato() {
+  try {
+    const salvato = JSON.parse(localStorage.getItem(chiaveInventario) || "{}");
+    if (!salvato || typeof salvato !== "object" || Array.isArray(salvato)) return;
+
+    prodotti.forEach((prodotto) => {
+      const quantita = salvato[prodotto.id];
+      if (!Number.isInteger(quantita) || quantita < 0) return;
+      prodotto.quantita = quantita;
+      prodotto.disponibile = quantita > 0;
+    });
+  } catch (errore) {
+    console.error("Impossibile leggere lo stock salvato.", errore);
+  }
+}
+
+applicaInventarioSalvato();
 
 // Qui riprendo il carrello salvato e tengo solo gli articoli con dati validi.
 try {

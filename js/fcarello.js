@@ -15,6 +15,7 @@ const prodotti = [
 ];
 
 const chiaveCarrello = "radice_cart_v1";
+const chiaveInventario = "radice_inventory_v1";
 const spedizioneGratuitaDa = 50;
 const costoSpedizione = 4.9;
 const elemento = (id) => document.getElementById(id);
@@ -23,6 +24,38 @@ const trovaProdotto = (id) => prodotti.find((prodotto) => prodotto.id === id);
 const finestraCarrello = elemento("finestra-carrello");
 let carrello = [];
 let timerNotifica;
+
+// Qui recupero lo stock aggiornato dal catalogo.
+function leggiInventario() {
+  const inventario = Object.fromEntries(prodotti.map((prodotto) => [prodotto.id, prodotto.quantita]));
+  try {
+    const salvato = JSON.parse(localStorage.getItem(chiaveInventario) || "{}");
+    if (!salvato || typeof salvato !== "object" || Array.isArray(salvato)) return inventario;
+
+    prodotti.forEach((prodotto) => {
+      const quantita = salvato[prodotto.id];
+      if (Number.isInteger(quantita) && quantita >= 0) {
+        inventario[prodotto.id] = quantita;
+        prodotto.quantita = quantita;
+      }
+    });
+  } catch (errore) {
+    console.error("Impossibile leggere lo stock salvato.", errore);
+  }
+  return inventario;
+}
+
+function salvaInventario(inventario) {
+  try {
+    localStorage.setItem(chiaveInventario, JSON.stringify(inventario));
+    return true;
+  } catch (errore) {
+    console.error("Impossibile salvare lo stock aggiornato.", errore);
+    return false;
+  }
+}
+
+const inventarioIniziale = leggiInventario();
 
 // Qui riprendo il carrello salvato e tengo solo gli articoli validi.
 try {
@@ -115,10 +148,22 @@ elemento("form-checkout")?.addEventListener("submit", (evento) => {
   evento.preventDefault();
   if (!carrello.length) return;
 
+  const inventarioAggiornato = { ...inventarioIniziale };
+  carrello.forEach((articolo) => {
+    const quantitaDisponibile = inventarioAggiornato[articolo.prodotto] ?? 0;
+    inventarioAggiornato[articolo.prodotto] = Math.max(0, quantitaDisponibile - articolo.quantita);
+  });
+
+  if (!salvaInventario(inventarioAggiornato)) {
+    mostraNotifica("Ordine non confermato: impossibile aggiornare lo stock.");
+    return;
+  }
+
   const articoliOrdine = carrello;
   carrello = [];
   if (!salvaCarrello()) {
     carrello = articoliOrdine;
+    salvaInventario(inventarioIniziale);
     aggiornaCarrello();
     mostraNotifica("Ordine non confermato: impossibile salvare il carrello in questo browser.");
     return;
